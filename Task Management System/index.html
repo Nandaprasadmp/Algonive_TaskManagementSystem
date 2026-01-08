@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro | Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast" class="toast-popup">Success</div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">TaskFlow<span>.io</span></div>
+                
+                <nav class="main-nav">
+                    <a href="#" class="nav-link active" data-view="board">📊 Board View</a>
+                    <a href="#" class="nav-link" data-view="calendar">📅 Year Calendar</a>
+                    <a href="#" class="nav-link" data-view="analytics">📈 Analytics</a>
+                </nav>
+
+                <div class="sidebar-group">
+                    <p class="section-label">Urgent Deadlines</p>
+                    <div id="deadlineAlerts" class="deadline-container">All tasks on track</div>
+                </div>
+
+                <div class="sidebar-group">
+                    <p class="section-label">Team Members</p>
+                    <div id="teamList"></div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="footer-btn" onclick="exportCSV()">📁 Download Report</button>
+                <button class="footer-btn danger" onclick="clearAllData()">Reset System</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="header">
+                <div class="header-info">
+                    <h1 id="viewTitle">Project Board</h1>
+                    <div class="meta-info">
+                        <span id="liveClock" style="font-weight: bold; color: var(--primary);"></span>
+                        <span id="currentDateDisplay"></span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="filterTasks()">
+                    </div>
+                    <button id="openModal" class="btn-main">+ New Task</button>
+                </div>
+            </header>
+
+            <section id="boardView" class="view-section">
+                <div class="board">
+                    <div class="column" ondrop="drop(event, 'todo')" ondragover="allowDrop(event)">
+                        <div class="col-header">
+                            <span class="dot todo"></span>
+                            <h3>To Do</h3>
+                            <span class="count" id="count-todo">0</span>
+                        </div>
+                        <div class="task-container" id="todo-list"></div>
+                    </div>
+
+                    <div class="column" ondrop="drop(event, 'in-progress')" ondragover="allowDrop(event)">
+                        <div class="col-header">
+                            <span class="dot progress pulse"></span>
+                            <h3>In Progress</h3>
+                            <span class="count" id="count-progress">0</span>
+                        </div>
+                        <div class="task-container" id="progress-list"></div>
+                    </div>
+
+                    <div class="column" ondrop="drop(event, 'completed')" ondragover="allowDrop(event)">
+                        <div class="col-header">
+                            <span class="dot done"></span>
+                            <h3>Completed</h3>
+                            <span class="count" id="count-done">0</span>
+                        </div>
+                        <div class="task-container" id="done-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="calendarView" class="view-section" style="display: none;">
+                <div class="calendar-nav">
+                    <button onclick="changeYear(-1)">❮</button>
+                    <h2 id="yearDisplay">2026</h2>
+                    <button onclick="changeYear(1)">❯</button>
+                </div>
+                <div class="year-grid" id="yearGrid"></div>
+            </section>
+
+            <section id="analyticsView" class="view-section" style="display: none;">
+                <div class="stat-card">
+                    <h3>Overall Completion</h3>
+                    <div class="progress-bg"><div id="progressBar" class="progress-fill"></div></div>
+                    <p id="progressLabel">0%</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <label>Task Title</label>
+                <input type="text" id="taskTitle" required>
+                
+                <label>Description</label>
+                <textarea id="taskDesc" rows="3" placeholder="Enter task details..."></textarea>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assignee</label>
+                        <select id="taskAssignee"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="taskPriority">
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+                </div>
+                <label>Deadline</label>
+                <input type="date" id="taskDate" required>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
